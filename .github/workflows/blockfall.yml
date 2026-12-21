@@ -1,14 +1,24 @@
-name: build
+name: blockfall
 
 on:
   push:
     branches: [main]
     tags: ["v*"]
+    paths:
+      - "games/blockfall/**"
+      - ".github/workflows/blockfall.yml"
   pull_request:
+    paths:
+      - "games/blockfall/**"
+      - ".github/workflows/blockfall.yml"
   workflow_dispatch:
 
 permissions:
   contents: read
+
+defaults:
+  run:
+    working-directory: games/blockfall
 
 jobs:
   test:
@@ -21,6 +31,7 @@ jobs:
         with:
           go-version: "1.22"
           cache: true
+          cache-dependency-path: games/blockfall/go.sum
       - name: gofmt check
         run: test -z "$(gofmt -l .)" || { gofmt -l .; exit 1; }
 
@@ -52,6 +63,7 @@ jobs:
         with:
           go-version: "1.22"
           cache: true
+          cache-dependency-path: games/blockfall/go.sum
 
       - name: cross-compile for Windows
         env:
@@ -80,8 +92,8 @@ jobs:
         with:
           name: blockfall-windows-amd64
           path: |
-            blockfall.exe
-            blockfall.exe.sha256
+            games/blockfall/blockfall.exe
+            games/blockfall/blockfall.exe.sha256
           if-no-files-found: error
 
   release:
