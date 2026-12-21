@@ -1,0 +1,10 @@
+# Build output — the .exe comes from CI (Releases) or a local `go build`,
+# never from the repo.
+blockfall.exe
+blockfall.exe.sha256
+blockfall-linux
+blockfall-windows-amd64/
+
+# OS noise
+.DS_Store
+Thumbs.db
