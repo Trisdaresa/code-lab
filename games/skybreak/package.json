@@ -1,0 +1,10 @@
+{
+  "name": "skybreak",
+  "version": "1.0.0",
+  "description": "SKYBREAK - a self-contained neon side-scrolling action runner-platformer.",
+  "type": "module",
+  "private": true,
+  "scripts": {
+    "test": "node --test test/engine.test.mjs"
+  }
+}
